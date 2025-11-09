@@ -1,93 +1,287 @@
-# FWE-WS-25-26-771579
+# Event Management System
 
+A full-stack event management application built with Node.js, React, TypeScript, and PostgreSQL.
 
+## 🚀 Features
 
-## Getting started
+- **Events Management**: Create, read, update, and delete events
+- **Tags System**: Organize events with color-coded tags
+- **Participants Management**: Manage participants and their event registrations
+- **Search & Filter**: Find events by name, location, date range, and tags
+- **Responsive UI**: Modern, user-friendly interface
+- **RESTful API**: Well-structured backend API
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## 🛠️ Tech Stack
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### Backend
+- Node.js with TypeScript
+- Express.js
+- PostgreSQL
 
-## Add your files
+### Frontend
+- React with TypeScript
+- React Router
+- Vite
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+### DevOps
+- Docker & Docker Compose
+
+## 📋 Prerequisites
+
+- Node.js (v22 or higher)
+- npm or yarn
+- Docker and Docker Compose
+
+## 🚀 Quick Start
+
+### Using Docker (Recommended)
+
+1. Clone the repository:
+```bash
+git clone <your-repo-url>
+cd fwe-ws-25-26-771579
+```
+
+2. Start all services:
+```bash
+docker-compose up --build
+```
+
+3. Access the application:
+   - Frontend: http://localhost:5173
+   - Backend API: http://localhost:3000
+   - Health Check: http://localhost:3000/health
+
+### Manual Setup
+
+#### Database Setup
+
+1. Start PostgreSQL database (using Docker):
+```bash
+docker-compose up -d db
+```
+
+Or use an existing PostgreSQL instance and update the `.env` file accordingly.
+
+#### Backend Setup
+
+1. Navigate to backend directory:
+```bash
+cd backend
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Create `.env` file:
+```bash
+PORT=3000
+NODE_ENV=development
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=event_management
+DB_USER=postgres
+DB_PASSWORD=postgres
+```
+
+4. Initialize database schema:
+```bash
+npm run setup-db
+```
+
+5. Start the development server:
+```bash
+npm run dev
+```
+
+The server will automatically test the database connection and initialize the schema on startup.
+
+#### Frontend Setup
+
+1. Navigate to frontend directory:
+```bash
+cd frontend
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Start the development server:
+```bash
+npm run dev
+```
+
+## 📁 Project Structure
 
 ```
-cd existing_repo
-git remote add origin https://code.fbi.h-da.de/stnnvuuu/fwe-ws-25-26-771579.git
-git branch -M main
-git push -uf origin main
+fwe-ws-25-26-771579/
+├── backend/
+│   ├── src/
+│   │   ├── config/         # Configuration files
+│   │   ├── controllers/    # Request handlers
+│   │   ├── middleware/     # Custom middleware
+│   │   ├── models/         # Data models
+│   │   ├── routes/         # API routes
+│   │   ├── services/       # Business logic
+│   │   └── index.ts        # Entry point
+│   ├── Dockerfile
+│   ├── package.json
+│   └── tsconfig.json
+├── frontend/
+│   ├── src/
+│   │   ├── components/     # React components
+│   │   ├── hooks/          # Custom hooks
+│   │   ├── pages/          # Page components
+│   │   ├── services/       # API service functions
+│   │   ├── types/          # TypeScript types
+│   │   ├── utils/          # Utility functions
+│   │   ├── App.tsx
+│   │   └── main.tsx
+│   ├── Dockerfile
+│   ├── package.json
+│   └── vite.config.ts
+├── docker-compose.yml
+└── README.md
 ```
 
-## Integrate with your tools
+## 🧪 Testing
 
-- [ ] [Set up project integrations](https://code.fbi.h-da.de/stnnvuuu/fwe-ws-25-26-771579/-/settings/integrations)
+### Backend Tests
 
-## Collaborate with your team
+1. Navigate to backend directory:
+```bash
+cd backend
+```
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+2. Run tests:
+```bash
+npm test
+```
 
-## Test and Deploy
+3. Run tests in watch mode:
+```bash
+npm run test:watch
+```
 
-Use the built-in continuous integration in GitLab.
+4. Generate coverage report:
+```bash
+npm run test:coverage
+```
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### Frontend Tests
 
-***
+1. Navigate to frontend directory:
+```bash
+cd frontend
+```
 
-# Editing this README
+2. Run tests:
+```bash
+npm test
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+3. Run tests with UI:
+```bash
+npm run test:ui
+```
 
-## Suggestions for a good README
+4. Generate coverage report:
+```bash
+npm run test:coverage
+```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+### Postman Collection
 
-## Name
-Choose a self-explaining name for your project.
+A complete Postman collection is included in `postman_collection.json` at the root of the project.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+**To use:**
+1. Import `postman_collection.json` into Postman
+2. Set the `baseUrl` variable to `http://localhost:3000`
+3. Start the backend server
+4. Run the collection
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+The collection includes all API endpoints:
+- Events CRUD operations
+- Tags CRUD operations  
+- Participants CRUD operations
+- Search and filter endpoints
+- Relationship management endpoints
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## 📝 API Documentation
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+API documentation will be available at `/api/docs` once implemented.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+## 🎨 Freestyle Feature: Weather Integration
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+The application includes a **Weather Integration** feature using the OpenWeatherMap API. This feature provides real-time weather information and forecasts for event locations, helping users plan their events more effectively.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Features
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+- **Current Weather Display**: Shows current temperature, conditions, humidity, and wind speed for event locations
+- **5-Day Forecast**: Displays weather forecast leading up to the event date
+- **Event-Specific Forecast**: When viewing an event detail page, the forecast is filtered to show weather up to the event date
+- **Responsive Weather Widget**: Beautiful, gradient-styled widget integrated into event detail pages
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### API Used
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+**OpenWeatherMap API**
+- API Documentation: https://openweathermap.org/api
+- Endpoint: `https://api.openweathermap.org/data/2.5`
+- Used for: Current weather and 5-day forecast
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+### Setup Instructions
 
-## License
-For open source projects, say how it is licensed.
+1. **Get API Key**:
+   - Sign up for a free account at https://openweathermap.org/api
+   - Navigate to API keys section
+   - Generate a new API key (free tier includes 60 calls/minute)
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+2. **Configure Backend**:
+   - Add the API key to your `.env` file in the backend directory:
+     ```
+     OPENWEATHER_API_KEY=your_api_key_here
+     ```
+   - Restart the backend server
+
+3. **Usage**:
+   - When viewing an event detail page, if the event has a location set, the weather widget will automatically appear
+   - The widget shows current weather and a 5-day forecast for that location
+   - Weather data updates automatically when the page is loaded
+
+### Integration Details
+
+**Backend Integration**:
+- Service: `backend/src/services/weatherService.ts`
+- Controller: `backend/src/controllers/weatherController.ts`
+- Routes: `/api/weather/current`, `/api/weather/forecast`, `/api/weather/status`
+
+**Frontend Integration**:
+- Component: `frontend/src/components/WeatherWidget.tsx`
+- Integrated into: Event Detail page
+- API Service: `frontend/src/services/api.ts` (weatherApi)
+
+### Functional Value
+
+This feature enhances the event management system by:
+1. **Planning Assistance**: Helps organizers decide if outdoor events are feasible based on weather conditions
+2. **Attendee Information**: Provides attendees with weather information they need for event preparation
+3. **Risk Mitigation**: Early weather forecasts help identify potential issues before events
+4. **User Experience**: Adds practical, real-world context to event information
+
+### API Endpoints
+
+- `GET /api/weather/current?location={city}` - Get current weather
+- `GET /api/weather/forecast?location={city}&eventDate={iso_date}` - Get forecast (optional event date filter)
+- `GET /api/weather/status` - Check if weather service is configured
+
+## 📄 License
+
+ISC
+
+## 👥 Contributors
+
+- Nguyen Vu
