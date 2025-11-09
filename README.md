@@ -1,4 +1,4 @@
-# Event Management System
+# Event Management System for FWE WS2025/2026 by Nguyen Vu - 771579
 
 A full-stack event management application built with Node.js, React, TypeScript, and PostgreSQL.
 
@@ -284,4 +284,4 @@ ISC
 
 ## 👥 Contributors
 
-- Nguyen Vu
+- Nguyen Vu -771579
